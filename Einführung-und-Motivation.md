@@ -1,6 +1,6 @@
 Es geht um die Entwicklung einer neuartigen _Teaching Language_, einer bildungsorientierten Programmiersprache.
 Dabei geht es darum, eine Programmiersprache zu erschaffen, die es Neueinsteigern ermöglichst, Programmierung einfach und mit viel Spaß zu lernen.
-Die Zielgruppe für die Sprache sind insbesondere Kinder, aber auch Neueinsteiger in die Programmierung oder Personen, die die Sprache für ihre eigenen kreativen Projekte verwenden möchten.
+Die Zielgruppe für die Sprache sind insbesondere Kinder und Jugendliche in der Sekundarstufe (Alter 10 - 20 Jahre), aber auch Neueinsteiger in die Programmierung oder Personen, die die Sprache für ihre eigenen kreativen Projekte verwenden möchten.
 
 Es gibt schon einige dieser _Teaching Languages_, wie z.B:
 
