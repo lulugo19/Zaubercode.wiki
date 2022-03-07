@@ -1,20 +1,41 @@
 # Vererbungshierarchie
 
-Obwohl Zaubercode im Code keine direkte Vererbung unterstützt, gibt es eine kurze Vererbungshierarchie, die hier in einem Klassendiagramm dargestellt und erläutert wird.
-Die Vererbungshierarchie ist in folgender Abbildung dargestellt:
 
-![Vererbungshierarchie](https://user-images.githubusercontent.com/33400080/157009238-983ef5bd-6e75-4276-bcd7-d341f7045b52.svg)
 
-### Nichts
+# Baustein Design
 
-Alle Klassen erben von der Klasse „Nichts“. Diese Klasse kann absolut nichts. Sie stellt das nicht Vorhandensein eines Bausteins da und ist vergleichbar mit dem Wert „null“ in anderen Programmiersprachen. Wenn eine beliebige Aktion auf diese Klasse aufgerufen wird, dann passiert einfach nichts. Es wird noch nicht einmal ein Fehler geworfen.
+Jeder Baustein hat **Eigenschaften**, **Aktionen** und **Ereignisse**.
 
-### Globale Objekte
+**Eigenschaften** sind grundlegende Eigenschaften wie z.B. Position und Rotation. Auf diese Eigenschaften existiert im Code lesbarer Zugriff. 
 
-Dann gibt es die globalen Objekte: die Welt, die Kamera und der Hintergrund. Die Welt ist der Bereich in dem gebaut und gespielt werden kann. Sie ist gleichzusetzen mit dem Welt-Editor. Es handelt sich dabei um eine unbegrenzte 2D-Fläche, in denen Bausteine zusammengestellt werden können. Im Create-Modus wird die Welt gebaut und im Play-Modus die Welt gespielt. Die Kamera erhält Aktionen, um den sichtbaren Bereich der Welt während des Spiels zu steuern. Im Create-Modus ist die Kamera frei bewegbar und der Benutzer kann sich über eine konventionelle Maussteuerung (Paning, Zooming) über die Welt bewegen. Im globalen Objekt Hintergrund, kann der Nutzer den Hintergrund der Welt einstellen.
+**Aktionen** sind analog zu Methoden, wiederverwendbarer Code, der mit Parameter aufgerufen werden kann. 
+Aktionen können z.B. sein, die Eigenschaften zu setzen oder das Auslösen von Berechnungen oder Animationen.
+Ereignisse werden durch Benutzerinteraktionen oder durch Nachrichten von anderen Objekten ausgelöst. 
 
-### Baustein
-Schließlich gibt es die Klasse „Baustein“, die Elternklasse aller primären Bausteine. Diese enthält Basisfunktionalitäten, die alle Bausteine gemein haben, wie z.B. Bewegung und Rotation. Die primären Bausteine sind die vordefinierten Bausteine wie z.B. Text, Zahl, Boolean, Bild, Musik, Video und Liste, die der Nutzer komponieren kann, um seine eigenen Bausteine zu erstellen. Jede dieser speziellen Bausteine hat bestimmte Aktionen. Der Baustein Musik z.B. hat die Aktion „Play“, um die Musik abzuspielen. 
+Für **Ereignisse** kann ein Ereignis-Handler geschrieben werden, welcher dann spezifischen Code für ein Ereignis ausführt. Beim Ereignis-Handler können Parameter über das Ereignis mitgesendet werden. Mehrere atomare Ereignisse können miteinander verknüpft werden. Hier spielt Pattern Matching eine wichtige Rolle.
 
-### Eigene Bausteine
-Um einen eigenen Baustein zu erstellen, beginnt der Nutzer mit einem primären Baustein und fügt in diese weiteren Bausteine und eigene Aktionen hinzu. Eigene Bausteine können dann abgespeichert werden und als Basis für weitere eigene Bausteine verwendet werden.
+Im folgenden werden die Bausteine designt, die anfangs schon existieren und mit denen der Benutzer seine eigenen Bausteine erstellen kann. Dabei ist zu unterscheiden zwischen **Globale Objekte** und **Primitive Bausteine**. Dabei sind Globale Objekte, spezielle Bausteine wie Welt, Kamera und Hintergrund, die nur einmal existieren. Des weiteren haben globale Objekte andere inhärente Eigenschaften als die . So hat die Welt z.B. keine Position oder Rotation.
+
+## Globale Objekte
+
+### Welt
+
+Die Welt ist der Baustein, der alle anderen Bausteine enthält. Es handelt sich um eine unendliche 2-dimensionale Fläche und der Benutzer kann über sie navigieren und Elemente platzieren und erstellen.
+Eine Welt in Bearbeitung wird auch als Projekt bezeichnet.
+
+Eigenschaften
+| **Name**     | **Baustein-Typ** |      **Beschreibung**     |
+|--------------|------------------|:-------------------------:|
+| Name         | Text             | Der Name der Welt         |
+| Beschreibung | Text             | Die Beschreibung der Welt |
+
+
+
+### Kamera
+
+### Hintergrund
+
+
+## Primitive Bausteine
+
+
