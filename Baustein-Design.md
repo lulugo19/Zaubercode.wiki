@@ -17,7 +17,8 @@ Im folgenden werden die Bausteine designt. Dabei ist zu unterscheiden zwischen *
 Die Welt ist der Baustein, der alle anderen Bausteine enthält. Es handelt sich um eine unendliche 2-dimensionale Fläche und der Benutzer kann über sie navigieren und Elemente platzieren und erstellen.
 Eine Welt in Bearbeitung wird auch als Projekt bezeichnet.
 
-### Eigenschaften
+**Eigenschaften**
+
 | **Name**     | **Baustein-Typ** | **Beschreibung**          |
 |--------------|------------------|---------------------------|
 | Name         | Text             | Der Name der Welt         |
