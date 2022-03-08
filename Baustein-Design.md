@@ -8,7 +8,7 @@ Ereignisse werden durch Benutzerinteraktionen oder durch Nachrichten von anderen
 
 Für **Ereignisse** kann ein Ereignis-Handler geschrieben werden, welcher dann spezifischen Code für ein Ereignis ausführt. Beim Ereignis-Handler können Parameter über das Ereignis mitgesendet werden. Mehrere atomare Ereignisse können miteinander verknüpft werden. Hier spielt Pattern Matching eine wichtige Rolle.
 
-Im folgenden werden die Bausteine designt. Dabei ist zu unterscheiden zwischen **globale Objekte** und **Basis-Bausteine**. Dabei existieren globale Objekte nur einmal, wie z.B. die Welt oder die Kamera. Des weiteren haben globale Objekte andere inhärente Eigenschaften als die Basis-Bausteine. So hat die Welt z.B. keine Position oder Rotation.
+Im folgenden werden die Bausteine designt. Dabei ist zu unterscheiden zwischen **globale Objekte** und **Basis-Bausteine**. Dabei existieren globale Objekte nur einmal, wie z.B. die Welt oder die Kamera. Des weiteren haben globale Objekte andere inhärente Eigenschaften als die Basis-Bausteine. So hat die Welt z.B. keine Position oder Rotation. Zudem gibt es eine Menge von Ereignissen, die für jedes Objekt, egal ob es globales Objekt oder ein Basis-Baustein ist, definiert werden können. Diese werden zunächst definiert. Dann folgt die Beschreibung der globalen Objekte und der Basis-Bausteine.
 
 _Template zum Kopieren_
 
@@ -29,6 +29,20 @@ _Template zum Kopieren_
 | **Signatur**  |  **Beschreibung** |
 |---------------|-------------------|
 |||
+
+# Ereignisse
+
+## Lebenszyklus-Ereignisse
+
+Zunächst einmal gibt es eine Reihe von Lebenszyklus-Ereignissen, die ausgelöst werden, wenn das Objekt sich in einem bestimmten Zustand befindet. Diese sind vergleichbar mit den Lebenszyklus-Ereignissen bei der Game-Engine Unity oder Lebenzyklus-Ereignisse von Web-Frameworks wie React.
+
+| **Signatur**  |  **Beschreibung** |
+|---------------|-------------------|
+|Läd|Wird ausgelöst, wenn das Objekt geladen wird.|
+|Start|Wird einmal ganz am Anfang des Lebenzyklus ausgeführt.|
+|Pause|Wird ausgelöst, wenn das Objekt pausiert wird.|
+|Weiter|Wird ausgelöst, wenn die Pause aufgehoben wird.|
+|Zerstört|Wird ausgelöst, wenn das Objekt zerstört (gelöscht) wird.|
 
 # Globale Objekte
 
@@ -51,7 +65,7 @@ Eine Welt in Bearbeitung wird auch als Projekt bezeichnet.
 |lade (Text Welt-ID) -> Welt |Läd eine andere Welt, welche Online gespeichert ist über eine ID. Die derzeitige Welt wird dabei noch ersetzt, sodass noch Informationen von der derzeitigen Welt auf die geladene übertragen werden können.|
 |spiele| Versetzt die Welt in den Play-Modus und startet sie von Beginn an.|
 |pausiere| Pausiert die Welt im Play-Modus. |
-|fahre fort| Die Welt im Play-Modus wird fortgesetzt. |
+|fortsetzen| Die Welt im Play-Modus wird fortgesetzt. |
 |bearbeite| Versetzt die Welt in den Create-Modus. |
 
 **Ereignisse**
@@ -66,6 +80,26 @@ Eine Welt in Bearbeitung wird auch als Projekt bezeichnet.
 
 ## Kamera
 
+**Eigenschaften**
+
+| **Name**      | **Baustein-Typ** | **Beschreibung** |
+|---------------|------------------|------------------|
+|Weite|Zahl|Die Weite des Bildes, das die Kamera erzeugt.|
+|Höhe|Zahl|Die Höhe des Bildes, das die Kamera erzeugt.|
+|frei|Bool|Ob die Kamera frei bewegbar ist.|
+|Vollbildschirm|Bool|Ob die Kamera im Play-Modus in den Vollbildschirm wechselt|
+
+**Aktionen**
+
+| **Signatur**  |  **Beschreibung** |
+|---------------|-------------------|
+|||
+
+**Ereignisse**
+
+| **Signatur**  |  **Beschreibung** |
+|---------------|-------------------|
+|||
 
 ## Hintergrund
 
