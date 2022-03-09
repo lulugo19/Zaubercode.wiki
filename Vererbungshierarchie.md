@@ -9,7 +9,7 @@ Alle Klassen erben von der Klasse _Nichts_. Diese Klasse kann absolut nichts. Si
 
 **Objekt**
 
-Ein _Objekt_ ist im Gegensatz zu _Nichts_ etwas, was existiert. Es hat eine eindeutige ID, über welches das Objekt identifiziert werden kann. Optional kann es noch einen Namen haben, welcher nicht eindeutig sein muss, sowie eine Liste von Tags, mit denen das Objekt beschrieben werden kann. Wenn das Objekt gelöscht wird, dann geht es eine Hierarchie höher und fällt automatisch in das **Nichts** zurück.
+Ein _Objekt_ ist im Gegensatz zu _Nichts_ etwas, was existiert. Es hat eine eindeutige _ID_, über welches das Objekt identifiziert werden kann. Optional kann es noch einen Namen haben, welcher nicht eindeutig sein muss, sowie eine Liste von Tags, mit denen das Objekt beschrieben werden kann. Wenn das Objekt gelöscht wird, dann geht es eine Hierarchie höher und fällt automatisch in das _Nichts_ zurück.
 
 **Globale Objekte**
 
@@ -20,4 +20,5 @@ Dann gibt es die globalen Objekte: die _Welt_, die _Kamera_ und der _Hintergrund
 Schließlich gibt es die Klasse _Basis Baustein_, die Elternklasse aller primären Bausteine. Diese enthält Basisfunktionalitäten, die alle Bausteine gemein haben, wie z.B. Bewegung und Rotation. Die primären Bausteine sind die vordefinierten Bausteine wie z.B. Text, Zahl, Boolean, Bild, Musik, Video und Liste, die der Nutzer komponieren kann, um seine eigenen Bausteine zu erstellen. Jede dieser speziellen Bausteine hat bestimmte Aktionen. Der Baustein Musik z.B. hat die Aktion „Play“, um Musik abzuspielen. Ein bedeutender Basis-Baustein ist der abstrakte Baustein __Gruppe__. Diese Gruppe kann entweder eine Liste oder eine Menge sein. Bei einer Liste, spielt die Reihenfolge der Elemente eine Rolle und identische Bausteine können mehrmals hinzugefügt werden. Bei der Menge spielt die Reihenfolge keine Rolle und identische Bausteine existieren nur einmal.
 
 **Eigener Baustein**
+
 Um einen eigenen Baustein zu erstellen, beginnt der Nutzer mit einem Basis-Baustein und fügt in diese weiteren Bausteine und eigene Aktionen hinzu. Eigene Bausteine können dann abgespeichert werden und als Basis für weitere eigene Bausteine verwendet werden.
