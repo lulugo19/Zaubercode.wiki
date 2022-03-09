@@ -5,7 +5,7 @@ Die Vererbungshierarchie ist in folgender Abbildung dargestellt:
 
 **Nichts**
 
-Alle Klassen erben von der Klasse _Nichts_. Diese Klasse kann absolut nichts. Sie stellt das Nicht-Vorhandensein eines Bausteins da und ist vergleichbar mit dem Wert ``null` in anderen Programmiersprachen. Wenn eine beliebige Aktion auf diese Klasse aufgerufen wird, dann passiert einfach nichts. Es wird noch nicht einmal ein Fehler geworfen.
+Alle Klassen erben von der Klasse _Nichts_. Diese Klasse kann absolut nichts. Sie stellt das Nicht-Vorhandensein eines Bausteins da und ist vergleichbar mit dem Wert `null` in anderen Programmiersprachen. Wenn eine beliebige Aktion auf diese Klasse aufgerufen wird, dann passiert einfach nichts. Es wird noch nicht einmal ein Fehler geworfen.
 
 **Objekt**
 
