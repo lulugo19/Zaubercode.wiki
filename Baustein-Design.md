@@ -44,6 +44,20 @@ Zunächst einmal gibt es eine Reihe von Lebenszyklus-Ereignissen, die ausgelöst
 |Weiter|Wird ausgelöst, wenn die Pause aufgehoben wird.|
 |Zerstört|Wird ausgelöst, wenn das Objekt zerstört (gelöscht) wird.|
 
+## Interaktions-Ereignisse
+
+Interaktions-Ereignisse sind Ereignisse, die dadurch ausgelöst werden, dass der Benutzer über Eingaben wie Maus und Tastatur mit dem Objekt interagiert, wie z.B. Klicks oder Drag-And-Drop.
+
+| **Signatur**  |  **Beschreibung** |
+|---------------|-------------------|
+|Klick          | Wird ausgelöst, wenn das Objekt angeklickt wird. Der Klick wird `gecaptured`. Das bedeutet, dass dadrunterliegende Objekte den Klick nicht mehr erhalten. Dieses Ereignis hat keine Wirkung auf das globale Objekt Kamera.|
+|Klick auf Position (Zahl X) (Zahl Y)| Das Gleiche wie das Klick-Ereignis, nur dass noch die relative Position innerhalb des Bausteins mitgegeben wird.|
+|Ziehe|Wird ausgelöst, wenn ein Baustein mit der Maus auf gezogen wird (Drag). Sobald es ein Ereignis-Handler für dieses Ereignis gibt, ist der Baustein ziehbar (Drag) und loslassbar (Drop).|
+|Losslassen|Wird ausgelöst, wenn der Baustein losgelassen wird.|
+|Loslassen in (Baustein
+
+
+
 # Globale Objekte
 
 ## Welt
