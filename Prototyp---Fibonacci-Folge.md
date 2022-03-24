@@ -16,10 +16,10 @@ fibonacci:
        a <- t;
    .
    << a; §Füge die nte Fibonacci-Zahl zur Welt hinzu§
-   $Eine Alternative wäre die Ersetzung mit '^a;' $
+   §Eine Alternative wäre die Zahl mit: 'setze Zahl auf a!' zu setzen§
 .
 ```
-3. Wenn nun im Welt-Editor ein Rechtsklick auf die Zahl gemacht wird, dann unter *Eigene Aktionen -> fibonacci* geklickt wird, dann wird der Code ausgeführt. Die nte Fibonacci-Zahl wird der Welt dann hinzugefügt. Es kann auch so geschrieben werden, dass statt das Ergebnis mit `<< a;`zur Welt hinzugefügt wird, die Zahl durch `^a`; ersetzt wird.
+3. Wenn nun im Welt-Editor ein Rechtsklick auf die Zahl gemacht wird, dann unter *Eigene Aktionen -> fibonacci* geklickt wird, dann wird der Code ausgeführt. Die nte Fibonacci-Zahl wird der Welt dann hinzugefügt. 
 
 # 2. Möglichkeit mit Liste und Animation
 
