@@ -29,14 +29,147 @@ Folgende Bedingungen müssen eingehalten werden:
 
 Folgendermaßen wird Flappy Bird in Zaubercode implementiert:
 
-## Bird
+## Vogel
+
+Der Vogel besteht aus dem Baustein `Bild` in dem folgende weitere Bausteine eingefügt werden:
+- `Klang K` um Klang abzuspielen
+- `Zahl V` für die vertikale Geschwindigkeit des Vogels
+
 **Aktionen-Editor**
+```
+runterfallen:
+    Zahl G <- -3; § Schwerkraft §
+    
+    []:
+        V <- V + G;
+        ändere Y um V;
+         
+        § Rotation §
+        Zahl R <- -V/30 * 90;
+        ? R > 90: R <- 90;
+        ? R < -90: R <- -90;
+        setze Rotation auf (R)!
+
+        § Nicht oben rausfliegen §
+        ? Oben > Kamera->Oben:
+            setze Oben auf (Kamera->Hohe / 2);
+        .
+
+        $ Game Over, wenn unten rausgeflogen §
+        ? Oben < Kamera->Unten:
+            $ GameOver $
+        .
+    .
+.
+
+flieg:
+    K: spiele!
+    V <- 20;
+.
+```
 
 **Ereignis-Editor**
+```
+Start:
+    setze Position auf (-200) (0);
+    warte(0,5);
+    runterfallen!
+.
 
-## Hindernisse
+Taste ("Leertaste") gedrückt:
+    flieg!
+.
+
+Berührt (Röhren R):
+    § Ersetze den Vogel durch den Absturz-Vogel. Die Eigenschaften werden übernommen. §
+    ^AbsturzVogel;
+.
+```
+
+## AbsturzVogel
+Der Vogel wird durch den *Absturzvogel* ersetzt, wenn der Vogel mit einem Hindernis zusammenstößt.
+Dieser Vogel kann nicht mehr gesteuert werden, kollidiert nicht mehr und fällt einfach nach unten. Der Absturz-Vogel jat einen Klang `Klang K` mit einem Absturz-Sound.
+
 **Aktionen-Editor**
+```
+runterfallen:
+    K: spiele!
+    Zahl G <- -3; § Schwerkraft §
+    V <- -6;
+    []:
+        V <- V + G;
+        ändere Y um V;
+         
+        § Rotation §
+        Zahl R <- -V/30 * 90;
+        ? R > 90: R <- 90;
+        setze Rotation auf (R)!
+
+        $ Game Over, wenn unten rausgeflogen §
+        ? Oben < Kamera->Unten:
+            $ GameOver $
+        .
+    .
+.
+```
 
 **Ereignis-Editor**
+```
+Start:
+    runterfallen!
+.
+
+§Bei GameOver, wird der Absturz-Vogel von der Welt entfernt§
+GameOver:
+    °; § Destroy-Kommando §
+.
+```
+
+
+## Röhren
+Die Röhren bestehen aus zwei Rechtecken vom Typ `Bild`, die einen Abstand in der Mitte haben, sodass der Vogel dadurch fliegen kann. Außerdem wurde noch ein `Klang K` hinzugefügt, um einen Sound abzuspielen, wenn die Röhren zurückgesetzt werden.
+
+**Aktionen-Editor**
+bewegen:
+    Zahl vx = -5; §die horizonztale Geschwindigkeit§
+    []:
+        ändere X um (vx)!
+        ? Rechts < Kamera->Links:
+            setze Links auf (Kamera->Rechts)!
+            K: spiele!
+            $ Punkt $;
+        .
+    .
+.
+
+**Ereignis-Editor**
+```
+GameOver:
+    +-; §Terminiere§
+.
+```
+
+## Punktzahl
+Die Punktzahl ist ein Baustein vom Typ `Zahl`, welche oben in der Mitte angezeigt wird.
+
+**Ereignis-Editor**
+```
+Start:
+    setze Zahl auf (0)!
+.
+
+Punkt:
+   erhöhe Zahl um (1)!
+.
+```
 
 ## Welt
+Im Welt-Skript wird noch dafür gesorgt, dass der Vogel ganz am Anfang hinzugefügt wird
+
+** Ereignis-Editor**
+```
+Start:
+    Vogel V;
+    ++V;
+.
+```
