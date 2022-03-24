@@ -22,17 +22,18 @@ LetterSpecial    = "ß" | "Ƒ" | "δ" | … | "Ω";
 Letter           = Alphabet | LetterSpecial | Diacritica;
 Identifier       = Letter { Letter | DigitSequence };
 VarName          = Identifier;
+AccessProperty   = VarName "->" VarName { "->" VarName }
 BinOperator      = "+" | "-" | "*" | "/" | "^" | "%" | "&" | "|" | "=" | "<" | ">" |
                    ">=" | "<=" | "/=";                             
 UnOperator       = "+" | "-" | "~" | "#" |;
 SelfReference    = "'";
-Expression       = Literal | VarName | SelfReference |
+Expression       = Literal | VarName | SelfReference | AccessProperty |
                    [ "(" ] Expression [ ")" ] |
                    Expression BinOperator Expression |
                    UnOperator "(" Expression ")";
 Argument         = "(" Expression ")";
 Call             = Identifier [ Argument { Identifier [ Argument ] }];
-ActionCall       = [ VarName ":" ] Call "!";
+ActionCall       = [ ( VarName | AccessProperty ) ":" ] Call "!";
 TypeName         = Identifier;
 VarDeclaration   = TypeName VarName ";";
 VarAssignmentA   = VarName "<-" Expression";";
@@ -54,7 +55,7 @@ AddElement       = "++" VarName ";";
 RemoveElement    = "--" VarName ";";
 AddElToParent    = "<<" VarName ";";
 AddElToEl        = VarName ">>" VarName ";";
-Replace          = "^" VarName ";";
+Replace          = "^" TypeName";";
 Destroy          = "°" ";";
 SendMessage      = "$" Call "$" [ "@" VarName ] ";";
 Statement        = ActionCall | VarDeclaration | VarAssignment | VarDeclAndAssign |
