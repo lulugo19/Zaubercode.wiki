@@ -1,5 +1,3 @@
-![TH_Koeln_Logo svg](https://user-images.githubusercontent.com/33400080/159908344-2f37fe8c-2ad3-45cc-831f-335d47b95fc1.png)
-
 * [🏠 Home](https://github.com/lulugo19/Zaubercode/wiki)
 * [🤗 Einführung und Motivation](https://github.com/lulugo19/Zaubercode/wiki/Einf%C3%BChrung-und-Motivation)
 * [🎨 UI-Design](https://github.com/lulugo19/Zaubercode/wiki/UI-Design)
