@@ -46,43 +46,233 @@ Für die 3 Symbole wird im *Ereignis-Editor* folgender Code geschrieben, der mac
 **Herz (Ereignis-Editor)**
 ```
 Klick:
-    ? KostümNr = 0:
-        $ Spiele $;
-    .
+    $ Herz $;
+.
+
+Gesund:
+   wechsel zu Kostüm (0)!
+.
+
+Krank:
+   wechsel zu Kostüm (1)!
+.
+
+Schlaf:
+   wechsel zu Kostüm (1)!
 .
 ```
 
 **Brokkoli (Ereignis-Editor)**
 ```
 Klick:
-   ? KostümNr = 0:
-       $ Brokkoli $;
-   .
+    $ Brokkoli $;
+.
+
+Gesund:
+   wechsel zu Kostüm (0)!
+.
+
+Schlaf:
+   wechsel zu Kostüm (1)!
 .
 ```
 
 **Kuchen (Ereignis-Editor)**
 ```
 Klick:
-    ? KostümNr = 0:
-        $ Kuchen $;
-    .
+    $ Kuchen $;
+.
+
+Gesund:
+   wechsel zu Kostüm (0)!
+.
+
+Krank:
+   wechsel zu Kostüm (1)!
+.
+
+Schlaf:
+   wechsel zu Kostüm (1)!
 .
 ```
 
 ## Das Tier
 Beim Tier werden für die 3 Zustände jeweils ein eigener Baustein erstellt. Die Zustandsänderung geschieht dann dadurch, dass der Baustein durch einen anderen Baustein über die Syntax `^<Typ>` ersetzt wird.
 
-### Gesundes Tier
+### TierGesund
 
 **Aktionen-Editor**
 ```
-
+begrenze Werte:
+    ? Liebe < 0:
+        Liebe: setze Zahl auf (0)!
+    .
+    ? Energie < 0:
+        Energie: setze Zahl auf (0)!
+    .
+    ? Liebe > 100:
+        Liebe: setze Zahl auf (100)!
+    .
+    Liebe < 0:
+        Liebe: setze Zahl auf (0)!
+    .
+.
 ```
 
 **Ereignis-Editor**
+```
+Start:
+    Energie: setze Zahl auf 75!
+    Liebe: setze Zahl auf 75!
+.
 
+Ersetzt:
+    $ Gesund $
+.
 
-### Krankes Tier
+Update (Zahl dt):
+    Energie: ändere um (-dt)!
+    Liebe: ändere um (-dt)!
+    begrenze Werte!
 
-### Schlafendes Tier
+    ? Energie <= 10:
+        ^TierSchlafend;
+    .
+.
+
+Herz:
+    Liebe: ändere um (10)!
+    Energie: ändere um (-15)!
+    begrenze Werte!
+.
+
+Brokkoli:
+    Liebe: ändere um (-10)!
+    Energie: ändere um (15)!
+    begrenze Werte!
+.
+
+Kuchen:
+    Energie: ändere um (15)!
+    begrenze Werte!
+    ? Zufall->Zahl < 0,3:
+        ^TierKrank;
+    .
+.
+```
+
+### TierKrank
+**Aktionen-Editor**
+```
+begrenze Werte:
+    ? Liebe < 0:
+        $ GameOver $;
+    .
+    ? Energie < 0:
+        Energie: setze Zahl auf (0)!
+    .
+    ? Liebe > 100:
+        Liebe: setze Zahl auf (100)!
+    .
+    Energie > 100:
+        Energie: setze Zahl auf (100)!
+    .
+.
+```
+
+**Ereignis-Editor**
+```
+Ersetzt:
+    Zeit: setze Zahl auf 0!
+    $ Krank $;
+.
+
+Update (Zahl dt):
+    Zeit: ändere um (dt)!
+    Energie: ändere um (-dt * 3)!
+    Liebe: ändere um (-dt)!
+    begrenze Werte!
+
+    ? Energie <= 10:
+        ^TierSchlafend;
+    .
+
+    ? Zeit >= 15:
+        ^TierGesund;
+    .
+.
+
+Brokkoli:
+    Liebe: ändere um (-10)!
+    Energie: ändere um (15)!
+    begrenze Werte!
+.
+```
+
+### TierSchlafend
+
+**Aktionen-Editor**
+```
+begrenze Werte:
+    ? Liebe < 0:
+        Liebe: setze Zahl auf (0)!
+    .
+    ? Energie < 0:
+        Energie: setze Zahl auf (0)!
+    .
+    ? Liebe > 100:
+        Liebe: setze Zahl auf (100)!
+    .
+    Liebe < 0:
+        Liebe: setze Zahl auf (0)!
+    .
+.
+```
+
+**Ereignis-Editor**
+```
+Ersetzt:
+    $ Schlaf $;
+    Zeit: setze Zeit auf 0!
+.
+
+Update (Zahl dt):
+    Zeit: ändere um (dt)!
+    Energie: ändere um (dt * 2)!
+    Liebe: ändere um (-dt)!
+    begrenze Werte!
+
+    ? Zeit >= 10:
+        ^TierGesund;
+    .
+.
+```
+
+## Die Welt
+Die Welt sendet die Nachricht Update an das Tier, bis GameOver ist.
+
+**Aktions-Editor**
+```
+aktualisiere:
+    []:
+        § 'DeltaZeit' ist ein bestimmter Wert, der zurückgibt, wie viele Sekunden seit der letzen Schleifeniteration vergangen sind. §
+        Zeit: ändere um (DeltaZeit)!
+        $ Update (DeltaZeit) $;
+    .
+.
+```
+
+**Ereignis-Editor**
+```
+Start:
+    GameOverText: verstecke dich!
+    Zeit: setze Position auf (0) (-300)!
+    aktualisiere!
+.
+
+GameOver:
+   GameOverText: zeige dich!
+   Zeit: setze Position auf (200) (-300)! §Setze die Position der Zeit so, dass sie neben dem GameOverText steht§
+   +-; § Terminiere §
+.
+```
