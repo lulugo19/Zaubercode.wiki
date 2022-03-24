@@ -22,28 +22,26 @@ pralle ab:
     Zahl vx <- 10;
     Zahl vy <- 10;
     []:
-        Zahl hw <- Weite / 2;
-        ? X - hw < 0 | X + hw > Kamera->Weite: 
+        ?  Links < Kamera->Links | Rechts > Kamera->Rechts: 
             vx <- -vx;
             
             §Setze Ball zurück, sodass er nicht stecken bleibt§
-            ? X - hw < 0: setze X auf (hw)!
-            ? X + hw > Kamera->Weite: setze X auf (Kamera->Weite - hw)!
+            ? Links < Kamera->Links: setze Links auf (Kamera->Links)!
+            ? Rechts > Kamera->Rechts: setze Rechts auf (Kamera->Rechts)!
         .
-        Zahl hh <- Höhe / 2;
-        ? Y - hh < 0 | X + hh > Kamera->Höhe:
+        ? Oben > Kamera->Oben | Unten < Kamera->Unten:
             vy <- -vy;
             
             §Setze Ball zurück, sodass er nicht stecken bleibt§
-            ? Y - hh < 0: setze X auf (hh)!
-            ? Y + hh > Kamera->Höhe: setze Y auf (Kamera->Höhe - hh)!
+            ? Oben > Kamera->Oben: setze Oben auf (Kamera->Oben)!
+            ? Unten < Kamera->Unten: setze Unten auf (Kamera->Unten)!
         .
         ändere X um (vx)!
         ändere Y um (vy)!
     .
 .
 ```
-Dieser Code sorgt dafür, dass der Ball an den Rändern abprallt. Bedingung ist, dass die Kamera auf der Position `(0, 0)` ist.
+Dieser Code sorgt dafür, dass der Ball an den Rändern abprallt.
 
 5. Damit dieser Code ausgeführt wird, muss die Aktion noch gestartet werden und folgender Code muss in den Ereignis-Editor geschrieben werden:
 
