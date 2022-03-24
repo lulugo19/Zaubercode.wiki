@@ -115,13 +115,13 @@ runterfallen:
 
 **Ereignis-Editor**
 ```
-Start:
+Ersetzt:
     runterfallen!
 .
 
-§Bei GameOver, wird der Absturz-Vogel von der Welt entfernt§
+§Bei GameOver, wird der Absturz-Vogel wieder durch den Vogel ersetzt§
 GameOver:
-    °; § Destroy-Kommando §
+    ^Vogel;
 .
 ```
 
