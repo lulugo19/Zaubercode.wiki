@@ -33,7 +33,7 @@ Folgendermaßen wird Flappy Bird in Zaubercode implementiert:
 
 Der Vogel besteht aus dem Baustein `Bild` in dem folgende weitere Bausteine eingefügt werden:
 - `Klang K` um Klang abzuspielen
-- `Zahl V` für die vertikale Geschwindigkeit des Vogels
+- `Zahl V` für die vertikale Geschwindigkeit des Vogels. Dieser Baustein ist unsichtbar.
 
 **Aktionen-Editor**
 ```
@@ -127,9 +127,10 @@ GameOver:
 
 
 ## Röhren
-Die Röhren bestehen aus zwei Rechtecken vom Typ `Bild`, die einen Abstand in der Mitte haben, sodass der Vogel dadurch fliegen kann. Außerdem wurde noch ein `Klang K` hinzugefügt, um einen Sound abzuspielen, wenn die Röhren zurückgesetzt werden.
+Die Röhren bestehen aus zwei Rechtecken vom Typ `Bild`, die einen Abstand in der Mitte haben, sodass der Vogel dadurch fliegen kann. Außerdem wurde noch ein `Klang K` hinzugefügt, um einen Sound abzuspielen, wenn die Röhren zurückgesetzt werden und eine Nachricht `$ Punkt $` wird gesendet, um die Punktzahl zu erhöhen.
 
 **Aktionen-Editor**
+```
 bewegen:
     Zahl vx = -5; §die horizonztale Geschwindigkeit§
     []:
@@ -141,7 +142,7 @@ bewegen:
         .
     .
 .
-
+```
 **Ereignis-Editor**
 ```
 GameOver:
