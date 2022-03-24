@@ -1,5 +1,6 @@
 * [🏠 Home](https://github.com/lulugo19/Zaubercode/wiki)
 * [🤗 Einführung und Motivation](https://github.com/lulugo19/Zaubercode/wiki/Einf%C3%BChrung-und-Motivation)
+* [♥ Werte](https://github.com/lulugo19/Zaubercode/wiki/Werte)
 * [🎨 UI-Design](https://github.com/lulugo19/Zaubercode/wiki/UI-Design)
     - [Wireframe](https://github.com/lulugo19/Zaubercode/wiki/Wireframe)
 * [🈺Sprach-Design]()
