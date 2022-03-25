@@ -10,8 +10,8 @@ Die Schlüsselwörter sind nicht auf eine bestimmte Sprache, wie z.B. Englisch f
 ### Visuell und 2D-Grafiken
 Hierbei geht es nicht darum, dass der Code in Blöcken visuell dargestellt wird, sondern darum, dass es ein grafisches mit Bildern arbeitendes Interface gibt, welches mit dem textbasierten Code-Editor gekoppelt ist. Es werden 2D-Grafiken verwendet, da 2D weniger komplex als 3D ist.
 
-### Objektorientiert
-Zaubercode ist objektorientiert. Ein Objekt besteht aus der Komposition von weiteren Objekten. Jedes Objekt hat Aktionen (Methoden), die Aktionen auf dem Objekt und dessen Teile ausführen. Dies ist Code, der unter einem Namen abgespeichert ist und Parameter haben kann, welche immer wieder verwendet werden können. Diese Kapselung von Aktionen und Daten (weiteren Objekten) wird auch als Datenkapselung (Encapsulation) bezeichnet.
+### Objektbasiert
+Zaubercode ist objektbasiert. Ein Objekt besteht aus der Komposition von weiteren Objekten. Jedes Objekt hat Aktionen (Methoden), die Aktionen auf dem Objekt und dessen Teile ausführen. Dies ist Code, der unter einem Namen abgespeichert ist und Parameter haben kann, welche immer wieder verwendet werden können. Diese Kapselung von Aktionen und Daten (weiteren Objekten) wird auch als Datenkapselung (Encapsulation) bezeichnet.
 
 ### Eigenschaften
 Es gibt eine Menge von Eigenschaften, wie z.B. Position, Rotation und Sichtbarkeit, die sich alle Objekte teilen. Auf diese Eigenschaften kann im Code und im Editor direkt zugegriffen werden.
