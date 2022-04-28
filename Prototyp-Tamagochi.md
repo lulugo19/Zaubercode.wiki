@@ -97,9 +97,7 @@ Schlaf:
 ```
 
 ## Das Tier
-Beim Tier werden für die 3 Zustände jeweils ein eigener Baustein erstellt. Die Zustandsänderung geschieht dann dadurch, dass der Baustein durch einen anderen Baustein über die Syntax `^<Typ>` ersetzt wird.
-
-### TierGesund
+Beim Tier werden für die 3 Zustände jeweils ein eigener Baustein erstellt. Die Zustandsänderung geschieht dann dadurch, dass der Zustand über die Syntax `^<Zustand>` ersetzt wird. Jeder der Zustände hat jeweils einen anderen Ereignis-Code. Der Aktionscode wird zwischen allen Zuständen geteilt.
 
 **Aktionen-Editor**
 ```
@@ -119,7 +117,8 @@ begrenze Werte:
 .
 ```
 
-**Ereignis-Editor**
+### TierGesund
+
 ```
 Start:
     Energie: setze Zahl auf 75!
@@ -162,25 +161,7 @@ Kuchen:
 ```
 
 ### TierKrank
-**Aktionen-Editor**
-```
-begrenze Werte:
-    ? Liebe < 0:
-        $ GameOver $;
-    .
-    ? Energie < 0:
-        Energie: setze Zahl auf (0)!
-    .
-    ? Liebe > 100:
-        Liebe: setze Zahl auf (100)!
-    .
-    Energie > 100:
-        Energie: setze Zahl auf (100)!
-    .
-.
-```
 
-**Ereignis-Editor**
 ```
 Ersetzt:
     Zeit: setze Zahl auf 0!
@@ -211,25 +192,6 @@ Brokkoli:
 
 ### TierSchlafend
 
-**Aktionen-Editor**
-```
-begrenze Werte:
-    ? Liebe < 0:
-        Liebe: setze Zahl auf (0)!
-    .
-    ? Energie < 0:
-        Energie: setze Zahl auf (0)!
-    .
-    ? Liebe > 100:
-        Liebe: setze Zahl auf (100)!
-    .
-    Liebe < 0:
-        Liebe: setze Zahl auf (0)!
-    .
-.
-```
-
-**Ereignis-Editor**
 ```
 Ersetzt:
     $ Schlaf $;
